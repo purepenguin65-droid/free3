@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지역명소 가이드 — 꼭 가봐야 할 명소 & 맛집</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="logo">
+          <span class="logo-icon">🗺️</span>
+          <h1>지역명소 가이드</h1>
+        </div>
+        <p class="hero-subtitle">명소와 기타 장소, 맛집을 선택하면 맞춤 여행 동선을 짜 드려요</p>
+
+        <div class="search-box">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="지역을 검색하세요 (예: 제주도, 서울, 부산...)"
+              autocomplete="off"
+            />
+            <button type="button" id="clearBtn" class="clear-btn" aria-label="검색어 지우기" hidden>×</button>
+          </div>
+          <ul id="suggestions" class="suggestions" hidden></ul>
+        </div>
+
+        <div class="quick-tags" id="quickTags"></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="welcome" class="welcome">
+        <div class="welcome-card">
+          <h2>어디로 여행 가시나요?</h2>
+          <p>지역을 선택한 뒤, 명소와 기타 장소·맛집을 체크하고 동선을 만들어 보세요.</p>
+          <div class="region-grid" id="regionGrid"></div>
+        </div>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="region-header">
+          <button type="button" id="backBtn" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            다른 지역 검색
+          </button>
+          <div class="region-title-wrap">
+            <h2 id="regionName"></h2>
+            <p id="regionDesc"></p>
+          </div>
+        </div>
+
+        <div id="selectionBar" class="selection-bar" hidden>
+          <span id="selectionCount" class="selection-count">명소 0곳 · 맛집 0곳 선택</span>
+          <div class="selection-actions">
+            <button type="button" id="clearSelectionBtn" class="btn-secondary">선택 초기화</button>
+            <button type="button" id="buildRouteBtn" class="btn-primary" disabled>동선 만들기</button>
+          </div>
+        </div>
+
+        <section class="panel attractions-panel full-width">
+          <div class="panel-header">
+            <span class="panel-badge">TOP 5</span>
+            <h3>꼭 가봐야 할 명소</h3>
+            <p>가고 싶은 명소를 체크하고, 맛집도 함께 선택하세요</p>
+          </div>
+          <ol id="attractionsList" class="attractions-list"></ol>
+        </section>
+
+        <section id="extrasPanel" class="panel extras-panel full-width" hidden>
+          <div class="panel-header">
+            <span class="panel-badge extras-badge">기타</span>
+            <h3>기타 추천 장소</h3>
+            <p>필수 명소 외에 함께 가보면 좋은 장소입니다</p>
+          </div>
+          <ol id="extrasList" class="attractions-list"></ol>
+        </section>
+
+        <div id="routeEmpty" class="route-empty">
+          <span>📋</span>
+          <p>명소와 맛집을 선택한 뒤 <strong>동선 만들기</strong>를 눌러주세요</p>
+        </div>
+
+        <section id="routePanel" class="panel route-panel full-width" hidden>
+          <div class="panel-header">
+            <span class="panel-badge route-badge">동선</span>
+            <h3 id="routeTitle"></h3>
+            <p id="routeSummary"></p>
+          </div>
+          <div id="routeDays" class="route-days"></div>
+        </section>
+      </section>
+
+      <section id="noResults" class="no-results" hidden>
+        <div class="no-results-card">
+          <span class="no-results-icon">🔍</span>
+          <h2>검색 결과가 없어요</h2>
+          <p id="noResultsText"></p>
+          <p class="hint">서울, 부산, 제주, 경주, 전주, 강릉, 여수, 속초, 대구, 인천, 춘천, 포항, 안동, 통영, 목포, 순천, 울산, 광주, 수원, 담양, 거제</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>지역명소 가이드 · 여행 계획에 참고하세요</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="extras-data.js"></script>
+  <script src="route-meta.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
